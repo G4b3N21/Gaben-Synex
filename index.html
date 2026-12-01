@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f1218">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Synex">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="ikon.jpg">
+<link rel="icon" href="ikon.jpg">
+<title>Gaben Synex</title>
+<style>
+:root{--bg:#0f1218;--card:#181c25;--line:#262c38;--text:#e8ecf2;--dim:#8b93a3;--acc:#a855f7;--win:#34d399;--loss:#f87171;--mine:#4da3ff;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,sans-serif;padding:env(safe-area-inset-top) 0 calc(90px + env(safe-area-inset-bottom))}
+button{font-family:inherit;color:inherit}
+header{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 6px}
+h1{margin:0;font-size:1.3rem;letter-spacing:.5px}h1 span{color:var(--acc)}
+.ib{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:none;color:var(--dim);font-size:1.15rem}
+#banner{display:none;margin:8px 16px;padding:10px 12px;border:1px solid var(--acc);border-radius:10px;color:var(--acc);font-size:.9rem}
+#tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:8px 16px 12px}
+.tab{padding:10px 6px;border-radius:12px;border:1px solid var(--line);background:none;color:var(--dim);font-weight:600;font-size:.95rem}
+.tab.on{background:var(--acc);border-color:var(--acc);color:#0f1218}
+.panel{display:none;padding:0 16px}.panel.on{display:block}
+input{font-family:inherit;font-size:16px;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 12px;outline:none;width:100%;min-width:0;margin-bottom:8px}
+input:focus{border-color:var(--acc)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.chip{padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--dim);font-size:.85rem;display:inline-flex;align-items:center;gap:6px}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#0f1218;font-weight:700}
+.abc .chip{padding:4px 9px;font-size:.78rem}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none}
+.bt{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:14px;padding:11px 12px;margin-bottom:10px}
+.bh{display:flex;align-items:center;gap:10px;margin-bottom:5px}
+.dt{color:var(--dim);font-size:.82rem;flex:1}
+.wl{font-size:.72rem;font-weight:800;padding:3px 8px;border-radius:999px}
+.wl.w{background:rgba(52,211,153,.18);color:var(--win)}.wl.l{background:rgba(248,113,113,.18);color:var(--loss)}
+.vs{font-size:.95rem;margin-bottom:6px}
+.tm{display:flex;gap:8px;align-items:baseline;font-size:.82rem;line-height:1.5;color:#c4cad6}
+.tm i{font-style:normal;font-weight:800;font-size:.7rem;width:14px;flex:none}
+.tm.m i{color:var(--mine)}.tm.f i{color:var(--loss)}
+.tm span{flex:1;min-width:0}.tm em{font-style:normal;color:var(--dim);white-space:nowrap}
+.df{font-size:.82rem;font-weight:700;margin-top:4px;text-align:right}.df.pos{color:var(--win)}.df.neg{color:var(--loss)}
+#empty,.msg{text-align:center;color:var(--dim);margin:30px 0;font-size:.9rem}
+.sub{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.sum div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center;font-size:.78rem;color:var(--dim)}
+.sum b{display:block;font-size:1.05rem;color:var(--text);margin-top:3px}
+.sr,.hi{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:8px}
+.sr b,.hi b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.sr span{color:var(--dim);font-size:.82rem;text-align:right}.sr span u{text-decoration:none;color:var(--acc);font-weight:800;font-size:1rem;margin-right:6px}
+.hi small{color:var(--dim)}.hi.used{opacity:.4}
+#fab{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));padding:15px 22px;border-radius:30px;border:none;background:var(--acc);color:#0f1218;font-size:1rem;font-weight:800;box-shadow:0 6px 20px rgba(0,0,0,.6);z-index:20}
+.ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.78);align-items:flex-end;z-index:40}.ov.on{display:flex}
+#pk{z-index:50}#he{z-index:60}
+.sheet{width:100%;max-height:94%;overflow:auto;background:var(--card);border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
+.sheet h2{margin:0 0 12px;font-size:1.1rem}
+.tr{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.tr button,.wlr button{padding:11px 4px;border-radius:10px;border:1px solid var(--line);background:none;font-weight:700;font-size:.92rem;color:var(--dim)}
+.wlr{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.blk{border:1px solid var(--line);border-left-width:5px;border-radius:12px;padding:10px;margin-bottom:12px}
+.blk.m{border-left-color:var(--mine)}.blk.f{border-left-color:var(--loss)}
+.blk h3{margin:0 0 8px;font-size:.78rem;letter-spacing:1px}.blk.m h3{color:var(--mine)}.blk.f h3{color:var(--loss)}
+.slot{display:flex;align-items:center;gap:10px;width:100%;height:42px;margin-bottom:6px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);text-align:left;font-size:.95rem}
+.slot small{width:20px;height:20px;border-radius:50%;background:var(--line);color:var(--dim);font-size:.72rem;display:flex;align-items:center;justify-content:center;flex:none}
+.slot.act{border-color:var(--acc)}.slot.empty{color:var(--dim)}
+#e-diff{text-align:center;font-weight:800;margin:0 0 12px;min-height:1.2em}
+.btn{width:100%;padding:13px;border-radius:12px;border:1px solid var(--line);background:none;font-size:1rem;margin-top:8px}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#0f1218;font-weight:800}
+.btn.dng{color:var(--loss)}
+.sw{display:flex;flex-wrap:wrap;gap:10px;margin:2px 0 14px}
+.sw i{width:30px;height:30px;border-radius:50%;border:2px solid transparent}.sw i.sel{border-color:#fff;transform:scale(1.15)}
+.lbl{font-size:.75rem;color:var(--dim);margin:0 0 4px 2px}
+#toast{display:none;position:fixed;left:16px;right:16px;bottom:calc(20px + env(safe-area-inset-bottom));background:#242a36;border:1px solid var(--line);border-radius:14px;padding:12px 14px;align-items:center;justify-content:space-between;gap:12px;font-weight:600;z-index:100}
+#toast.on{display:flex}#toast button{background:none;border:none;color:var(--acc);font-size:1rem;font-weight:800}
+</style>
+</head>
+<body>
+<header>
+  <h1><span>Gaben</span> Synex</h1>
+  <button class="ib" id="gear" aria-label="Settings">⚙</button>
+</header>
+<div id="banner"></div>
+<div id="tabs">
+  <button class="tab on" data-t="battles">Battles</button>
+  <button class="tab" data-t="stats">Stats</button>
+  <button class="tab" data-t="heroes">Heroes</button>
+</div>
+
+<div class="panel on" id="p-battles">
+  <input id="q" type="search" placeholder="Search hero, player, guild…" autocomplete="off">
+  <div class="chips" id="tf">
+    <button class="chip" data-ty="">All</button>
+    <button class="chip" data-ty="local">Local</button>
+    <button class="chip" data-ty="global">Global</button>
+    <button class="chip" data-ty="training">Training</button>
+  </div>
+  <div id="list"></div>
+  <div id="empty"></div>
+</div>
+
+<div class="panel" id="p-stats">
+  <div class="sub" id="sub">
+    <button class="tab on" data-s="opp">Opponents</button>
+    <button class="tab" data-s="foe">Enemy heroes</button>
+    <button class="tab" data-s="mine">My heroes</button>
+  </div>
+  <div class="sum" id="sum"></div>
+  <div id="srows"></div>
+</div>
+
+<div class="panel" id="p-heroes">
+  <input id="hq" type="search" placeholder="Search hero or faction…" autocomplete="off">
+  <div id="hctl"></div>
+  <div id="hlist"></div>
+</div>
+
+<button id="fab">+ Battle</button>
+
+<div class="ov" id="ed"><div class="sheet">
+  <h2 id="ed-t">New battle</h2>
+  <div class="tr" id="e-type"><button data-t="local">Local</button><button data-t="global">Global</button><button data-t="training">Training</button></div>
+  <input type="date" id="e-date">
+  <div class="wlr" id="e-wl"><button data-w="1">Win</button><button data-w="0">Loss</button></div>
+  <div class="blk m"><h3>YOUR TEAM</h3>
+    <input id="e-me" placeholder="Your player name" autocomplete="off">
+    <div id="s-my"></div>
+    <input id="e-ms" inputmode="decimal" placeholder="Your team power" autocomplete="off">
+  </div>
+  <div class="blk f"><h3>ENEMY TEAM</h3>
+    <input id="e-en" list="dl-en" placeholder="Enemy player" autocomplete="off">
+    <input id="e-g" list="dl-g" placeholder="Enemy guild" autocomplete="off">
+    <div id="s-en"></div>
+    <input id="e-es" inputmode="decimal" placeholder="Enemy team power" autocomplete="off">
+  </div>
+  <div id="e-diff"></div>
+  <datalist id="dl-en"></datalist><datalist id="dl-g"></datalist>
+  <button class="btn pri" id="e-save">Save</button>
+  <button class="btn" id="e-next">Save + add next team (same enemy)</button>
+  <button class="btn dng" id="e-del">Delete battle</button>
+  <button class="btn" id="e-cancel">Cancel</button>
+</div></div>
+
+<div class="ov" id="pk"><div class="sheet">
+  <h2 id="pk-t"></h2>
+  <div id="pk-slots"></div>
+  <input id="pq" type="search" placeholder="Search hero…" autocomplete="off">
+  <div id="pctl"></div>
+  <button class="btn" id="pk-new" style="margin:0 0 10px">+ New hero</button>
+  <div id="plist"></div>
+  <button class="btn" id="pk-clear">Clear selected slot</button>
+  <button class="btn pri" id="pk-done">Done</button>
+</div></div>
+
+<div class="ov" id="he"><div class="sheet">
+  <h2 id="he-t"></h2>
+  <input id="he-n" placeholder="Hero name" autocomplete="off">
+  <input id="he-f" list="dl-f" placeholder="Faction (e.g. Honor)" autocomplete="off">
+  <datalist id="dl-f"></datalist>
+  <div class="lbl">Faction color</div>
+  <div class="sw" id="he-sw"></div>
+  <button class="btn pri" id="he-save">Save</button>
+  <button class="btn dng" id="he-del">Delete hero</button>
+  <button class="btn" id="he-cancel">Cancel</button>
+</div></div>
+
+<div class="ov" id="st"><div class="sheet">
+  <h2>Settings</h2>
+  <div class="lbl">Your player name (pre-filled in new battles)</div>
+  <input id="st-me" autocomplete="off">
+  <button class="btn pri" id="st-save">Save name</button>
+  <button class="btn" id="st-exp">Export backup</button>
+  <button class="btn" id="st-imp">Import backup</button>
+  <button class="btn" id="st-close">Close</button>
+</div></div>
+
+<div id="toast"><span id="tmsg"></span><button id="tundo">Undo</button></div>
+<input type="file" id="file" accept="application/json,.json" style="display:none">
+<script src="app.js"></script>
+</body>
+</html>
