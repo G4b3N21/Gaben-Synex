@@ -1,4 +1,4 @@
-const CACHE = 'synex-v1';
+const CACHE = 'synex-v2';
 const FILES = ['./', './index.html', './app.js', './manifest.json', './ikon.jpg'];
 
 self.addEventListener('install', e => {
