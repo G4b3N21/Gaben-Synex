@@ -23,8 +23,9 @@ h1{margin:0;font-size:1.3rem;letter-spacing:.5px}h1 span{color:var(--acc)}
 .tab{padding:10px 6px;border-radius:12px;border:1px solid var(--line);background:none;color:var(--dim);font-weight:600;font-size:.95rem}
 .tab.on{background:var(--acc);border-color:var(--acc);color:#0f1218}
 .panel{display:none;padding:0 16px}.panel.on{display:block}
-input{font-family:inherit;font-size:16px;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 12px;outline:none;width:100%;min-width:0;margin-bottom:8px}
-input:focus{border-color:var(--acc)}
+input,textarea{font-family:inherit;font-size:16px;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 12px;outline:none;width:100%;min-width:0;margin-bottom:8px}
+textarea{min-height:76px;resize:none;display:block}
+input:focus,textarea:focus{border-color:var(--acc)}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
 .chip{padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--dim);font-size:.85rem;display:inline-flex;align-items:center;gap:6px}
 .chip.on{background:var(--acc);border-color:var(--acc);color:#0f1218;font-weight:700}
@@ -42,6 +43,9 @@ input:focus{border-color:var(--acc)}
 .tm span{flex:1;min-width:0}.tm em{font-style:normal;color:var(--dim);white-space:nowrap}
 .df{font-size:.82rem;font-weight:700;margin-top:4px;text-align:right}.df.pos{color:var(--win)}.df.neg{color:var(--loss)}
 #empty,.msg{text-align:center;color:var(--dim);margin:30px 0;font-size:.9rem}
+.wk{color:var(--dim);font-size:.8rem;margin:0 2px 8px}
+.hd{display:flex;align-items:center;gap:8px;width:100%;padding:12px 4px;background:none;border:none;border-top:1px solid var(--line);text-align:left;font-size:1rem;font-weight:600;color:var(--text)}
+.hd span{margin-left:auto;color:var(--dim);font-size:.85rem;font-weight:400}
 .sub{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
 .sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
 .sum div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center;font-size:.78rem;color:var(--dim)}
@@ -50,9 +54,12 @@ input:focus{border-color:var(--acc)}
 .sr b,.hi b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
 .sr span{color:var(--dim);font-size:.82rem;text-align:right}.sr span u{text-decoration:none;color:var(--acc);font-weight:800;font-size:1rem;margin-right:6px}
 .hi small{color:var(--dim)}.hi.used{opacity:.4}
+.hm{flex:1;min-width:0}.hm b{display:block}
+.nt{display:block;color:var(--dim);font-size:.76rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:2px}.nt.w{white-space:normal}
+.sm{padding:6px 9px;border-radius:8px;border:1px solid var(--line);background:none;color:var(--acc);font-size:.8rem;flex:none}.sm.d{color:var(--loss)}
 #fab{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));padding:15px 22px;border-radius:30px;border:none;background:var(--acc);color:#0f1218;font-size:1rem;font-weight:800;box-shadow:0 6px 20px rgba(0,0,0,.6);z-index:20}
 .ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.78);align-items:flex-end;z-index:40}.ov.on{display:flex}
-#pk{z-index:50}#he{z-index:60}
+#pk{z-index:50}#ps{z-index:55}#he{z-index:60}
 .sheet{width:100%;max-height:94%;overflow:auto;background:var(--card);border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
 .sheet h2{margin:0 0 12px;font-size:1.1rem}
 .tr{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
@@ -64,6 +71,10 @@ input:focus{border-color:var(--acc)}
 .slot{display:flex;align-items:center;gap:10px;width:100%;height:42px;margin-bottom:6px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);text-align:left;font-size:.95rem}
 .slot small{width:20px;height:20px;border-radius:50%;background:var(--line);color:var(--dim);font-size:.72rem;display:flex;align-items:center;justify-content:center;flex:none}
 .slot.act{border-color:var(--acc)}.slot.empty{color:var(--dim)}
+.pr{display:flex;gap:8px;margin:2px 0 10px}
+.pr button{flex:1;padding:9px 4px;border-radius:10px;border:1px solid var(--line);background:none;color:var(--dim);font-size:.82rem}
+.hist{display:none;font-size:.78rem;color:var(--dim);line-height:1.45;margin:0 0 10px;padding:8px 10px;border-radius:10px;background:var(--bg)}
+.hist:not(:empty){display:block}.hh{color:var(--text);font-weight:700;margin-bottom:3px}.hl{margin-top:4px}
 #e-diff{text-align:center;font-weight:800;margin:0 0 12px;min-height:1.2em}
 .btn{width:100%;padding:13px;border-radius:12px;border:1px solid var(--line);background:none;font-size:1rem;margin-top:8px}
 .btn.pri{background:var(--acc);border-color:var(--acc);color:#0f1218;font-weight:800}
@@ -88,13 +99,19 @@ input:focus{border-color:var(--acc)}
 </div>
 
 <div class="panel on" id="p-battles">
-  <input id="q" type="search" placeholder="Search hero, player, guild…" autocomplete="off">
+  <input id="q" type="search" placeholder="Search hero, player, guild (all weeks)…" autocomplete="off">
+  <div class="chips" id="vf">
+    <button class="chip" data-v="week">This week</button>
+    <button class="chip" data-v="all">All</button>
+  </div>
   <div class="chips" id="tf">
-    <button class="chip" data-ty="">All</button>
+    <button class="chip" data-ty="">All types</button>
     <button class="chip" data-ty="local">Local</button>
     <button class="chip" data-ty="global">Global</button>
     <button class="chip" data-ty="training">Training</button>
   </div>
+  <div class="wk" id="wlbl"></div>
+  <div class="sum" id="wsum"></div>
   <div id="list"></div>
   <div id="empty"></div>
 </div>
@@ -110,7 +127,7 @@ input:focus{border-color:var(--acc)}
 </div>
 
 <div class="panel" id="p-heroes">
-  <input id="hq" type="search" placeholder="Search hero or faction…" autocomplete="off">
+  <input id="hq" type="search" placeholder="Search hero, faction or note…" autocomplete="off">
   <div id="hctl"></div>
   <div id="hlist"></div>
 </div>
@@ -125,12 +142,15 @@ input:focus{border-color:var(--acc)}
   <div class="blk m"><h3>YOUR TEAM</h3>
     <input id="e-me" placeholder="Your player name" autocomplete="off">
     <div id="s-my"></div>
+    <div class="pr"><button type="button" data-t="my" data-a="load">Load preset</button><button type="button" data-t="my" data-a="save">Save as preset</button></div>
     <input id="e-ms" inputmode="decimal" placeholder="Your team power" autocomplete="off">
   </div>
   <div class="blk f"><h3>ENEMY TEAM</h3>
     <input id="e-en" list="dl-en" placeholder="Enemy player" autocomplete="off">
     <input id="e-g" list="dl-g" placeholder="Enemy guild" autocomplete="off">
+    <div class="hist" id="e-hist"></div>
     <div id="s-en"></div>
+    <div class="pr"><button type="button" data-t="en" data-a="load">Load preset</button><button type="button" data-t="en" data-a="save">Save as preset</button></div>
     <input id="e-es" inputmode="decimal" placeholder="Enemy team power" autocomplete="off">
   </div>
   <div id="e-diff"></div>
@@ -152,6 +172,12 @@ input:focus{border-color:var(--acc)}
   <button class="btn pri" id="pk-done">Done</button>
 </div></div>
 
+<div class="ov" id="ps"><div class="sheet">
+  <h2 id="ps-t"></h2>
+  <div id="ps-list"></div>
+  <button class="btn" id="ps-close">Close</button>
+</div></div>
+
 <div class="ov" id="he"><div class="sheet">
   <h2 id="he-t"></h2>
   <input id="he-n" placeholder="Hero name" autocomplete="off">
@@ -159,6 +185,8 @@ input:focus{border-color:var(--acc)}
   <datalist id="dl-f"></datalist>
   <div class="lbl">Faction color</div>
   <div class="sw" id="he-sw"></div>
+  <div class="lbl">Note (optional)</div>
+  <textarea id="he-note" placeholder="e.g. slow, good with a tank; goes first if there is no tank"></textarea>
   <button class="btn pri" id="he-save">Save</button>
   <button class="btn dng" id="he-del">Delete hero</button>
   <button class="btn" id="he-cancel">Cancel</button>
@@ -169,7 +197,12 @@ input:focus{border-color:var(--acc)}
   <div class="lbl">Your player name (pre-filled in new battles)</div>
   <input id="st-me" autocomplete="off">
   <button class="btn pri" id="st-save">Save name</button>
-  <button class="btn" id="st-exp">Export backup</button>
+  <button class="btn" id="st-auto"></button>
+  <h2 style="margin-top:20px">My team presets</h2>
+  <div id="st-pm"></div>
+  <h2 style="margin-top:14px">Enemy team presets</h2>
+  <div id="st-pe"></div>
+  <button class="btn" id="st-exp" style="margin-top:16px">Export backup</button>
   <button class="btn" id="st-imp">Import backup</button>
   <button class="btn" id="st-close">Close</button>
 </div></div>
